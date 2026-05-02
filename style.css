@@ -1,0 +1,255 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+  background: linear-gradient(to left , red , #da465f );
+  background-size: cover;
+  display: flex;
+  gap: clamp(1.5em, 2vh, 5em);
+  padding: 4.5em 0;
+}
+
+::selection {
+  background-color: transparent;
+  color: rgb(12, 218, 46);
+}
+
+header {
+  padding: 1em 6em 0 7em;
+  display: grid;
+  grid-template: 1fr / 2fr 1fr 2fr;
+  grid-template-areas: "h . nav";
+  height: 10vh;
+  width: 100%;
+}
+
+h1 {
+  grid-area: h;
+  font-size: clamp(26px, 8vw, 90px);
+  color: white;
+  font-family: 'Courier New', Courier, monospace;
+  text-shadow: 3px 3px 10px black;
+  width: 10px;
+}
+
+nav {
+  grid-area: nav;
+  background-color: #e6e6e6;
+  border-radius: 8px;
+  padding: 1em;
+  position: relative;
+  height: fit-content;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+nav::before {
+  content: "";
+  position: absolute;
+  top: -1.9%;
+  left: -1.9%;
+  right: -1.9%;
+  bottom: -1.9%;
+  z-index: -1;
+  border-radius: 8px;
+  background: conic-gradient(from var(--angle),#e6e6e6 , #e6e6e6 ,  #f7020e , #e6e6e6 , #e6e6e6 , #e6e6e6 , #f7020e , #e6e6e6);
+  box-shadow: 0 0 15px 2px #000;
+  animation: change-color 6s linear infinite;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+li , li a{
+  width: 100%;
+  text-align: center;
+  height: 100%;
+}
+li {
+  height: 4rem;
+  min-height: 40px;
+}
+
+li a {
+  user-select: none;
+  display: block;
+  border-radius: 8px;
+  text-decoration: none;
+  align-content: center;
+  font-weight: 600;
+  font-size: clamp(0.7rem, 2vw, 21px);
+  color: black;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+li a:hover {
+  background-color: rgb(156, 39, 54);
+  color: white;
+}
+
+@keyframes change-color {
+  from {
+    --angle: 0deg; 
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: black;
+  padding: 1em 2em 3em;
+  height: 3em;
+  box-shadow: 0 0 10px 0 black;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr;
+  align-items: center;
+}
+
+footer p {
+  color: white;
+  font-size: clamp(.3rem, 1vw, .9rem);
+}
+
+footer p a {
+  color: #20d498;
+}
+
+footer p:nth-child(2) {
+  justify-self: center;
+  align-self: flex-end;
+}
+
+
+@media (max-width: 575.98px) {
+  h1 {
+    font-size: clamp(30px,8vw,43px);
+  }
+
+  header {
+    padding: 4em clamp(2.3em, 3vw, 3.7em) 0 clamp(1.4em,6vw,4em);
+    grid-template: minmax(200px, 15em) / 80px minmax(45px,320px) minmax(50px,200px);
+    grid-template-areas: "h . nav";
+  }
+
+  nav {
+    padding: .6em;
+    width: clamp(120px, 36vw, 260px);
+  }
+
+  li {
+    flex: 1 1 clamp(20px,8vw,60px);
+  }
+
+  footer {
+    padding: .5em;
+  }
+
+  li a {
+    font-size: clamp(.6rem,7vw,.9rem);
+  }
+
+  footer p {
+    margin-bottom: 4px;
+    font-size: clamp(.3rem,20vw,7px);
+}
+
+  nav::before {
+    top: -1.5%;
+    left: -4%;
+    right: -3.5%;
+    bottom: -1.5%;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+  header {
+    padding: 4em clamp(3em,10vw,5em) 2em;
+  }
+  h1 {
+    font-size: clamp(55px,7vw,74px);
+  }
+  nav {
+    height: clamp(230px,25vw,250px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  h1 {
+    font-size: clamp(70px,5vw,90px);
+  }
+
+  header {
+    padding: 4em clamp(2em,10vw,5em);
+  }
+
+  footer {
+    padding: 1em 1em clamp(4em,3vh,6em);
+  }
+  footer p {
+    font-size: clamp(10px,3vh,13px);
+    margin-bottom: 4px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  header {
+    padding: 4em 5em 0 5.5em;
+  }
+
+  nav {
+    width: 380px;
+  }
+
+  footer p {
+    font-size: clamp(8px,5vh,13px);
+  }
+}
+
+@media (min-width: 1400px) {
+  header {
+    padding: clamp(3em,3vw,9em) clamp(4em,16vw,7em) 0 clamp(4em,10vw,22em);
+  }
+
+  h1 {
+    font-size: clamp(60px,7vw,180px);
+  }
+
+  nav {
+    width: clamp(440px,32vw,980px);
+  }
+
+  li a {
+    font-size: clamp(23px,1.5vw,37px);
+  }
+
+  li {
+    height: clamp(70px,5vw,150px);
+  }
+
+  footer p {
+    font-size: clamp(13px,1vw,23px);
+  }
+
+  footer {
+    padding-bottom: clamp(3em,5vw,6em);
+  }
+}

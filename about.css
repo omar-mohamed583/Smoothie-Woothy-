@@ -1,0 +1,680 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --border-radius: 8px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 3rem;
+}
+
+:target {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: grid;
+    grid-template: repeat(3,50rem) / 100%;
+    padding-top: 10rem;
+}
+
+header {
+    z-index: 7;
+    width: fit-content;
+    height: fit-content;
+    box-shadow: 0 0 8px 0 black;
+    border-radius: 20px;
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-image: url(https://i.ibb.co/mFhcDfxX/image-mesh-gradient-2.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 20px;
+    nav {
+        ul {
+            list-style: none;
+            display: flex;
+            width: clamp(20rem,50vw,45rem);
+            height: 6vh;
+            justify-content: space-around;
+            li {
+                width: 100%;
+                height: 100%;
+                a {
+                    color: black;
+                    z-index: 4;
+                    font-size: 1.3rem;
+                    &::before {
+                    content: '';
+                    z-index: -1;
+                    border-radius: inherit;
+                    transition: transform .2s linear ;
+                    transform-origin: bottom;
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    transform: scaleY(0);
+                    height: 100%;
+                    width: 100%;
+                    background-color: black;
+                }
+                &:hover , &:focus-visible , &:focus {
+                    color: white;
+                    &::before {transform: scaleY(1);}
+                    a:not(:focus) {
+                        color: white;
+                        &::before {
+                            transform: scaleY(0);
+                        }
+                    }
+                }
+                }
+            }
+        }
+    }
+}
+
+header li:nth-of-type(1) a { border-radius: 20px 0 0 20px; }
+header li:nth-of-type(2) a { border-radius: 0; }
+header li:nth-of-type(3) a { border-radius: 0 20px 20px 0; }
+
+.nav a ,
+header a {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    align-content: center;
+    text-align: center;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.menu {
+    position: fixed;
+    pointer-events: none;
+    top: 7%;
+    left: 3%;
+    z-index: 3;
+    button {
+        pointer-events: all;
+        display: grid;
+        grid-template-areas: "stack";
+        background-color: transparent;
+        border: 0;
+        cursor: pointer;
+    }
+    
+    img {
+        display: block;
+        grid-area: stack;
+        width: 40px;
+        aspect-ratio: 1;
+        cursor: pointer;
+        transition: opacity .3s;
+    }
+    .open {
+        opacity: 0;
+    }
+    .nav {
+        pointer-events: all;
+        margin-top: 1rem;
+        display: flex;
+        flex-flow: column nowrap;
+        background: linear-gradient(in lch, rgba(129, 44, 94, 0.527) , rgba(23, 107, 79, 0.514));
+        padding: 1rem;
+        opacity: 0;
+        visibility: hidden;
+        width: 15rem;
+        height: 15rem;
+        transition: opacity 0.7s ease, visibility 0.7s ease;
+        border: 2px solid white;
+        border-radius: var(--border-radius);
+        box-shadow: -5px 5px 10px 0 black;
+        ul{
+            display: flex;
+            list-style: none;
+            flex: 1 1 100%;
+            flex-flow: column nowrap;
+            gap: 1rem;
+            li {
+                z-index: 2;
+                flex: 1 1 100%;
+                border: 1px solid white;
+                border-radius: var(--border-radius);
+                position: relative;
+                cursor: pointer;
+                overflow: hidden;
+                a {
+                    z-index: 3;
+                    color: white;
+                    font-size: 1.1rem;
+                }
+                &::before {
+                    content: '';
+                    z-index: 1;
+                    border-radius: var(--border-radius);
+                    transition: transform .3s linear;
+                    transform-origin: left;
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    transform: scaleX(0);
+                    height: 100%;
+                    width: 100%;
+                    background: linear-gradient(in lch to right, #009688, #03a9f4 );
+
+                }
+                &:hover {
+                    &::before {transform: scaleX(1);}
+                }
+            }
+        }
+    }
+    
+    button:focus-within , .nav a:hover {
+        .closed {
+            opacity: 0;
+        }
+        .open {
+            opacity: 1;
+        }
+        & ~ .nav {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+main {
+    grid-area: 1 / 1 / 3 / 2 ;
+    display: grid;
+    grid-template: repeat(2,45rem) / 1fr;
+}
+
+h2 {
+    font-size: 4rem;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+#about {
+    background-image: url(https://i.ibb.co/KxSLTXvv/6103107.jpg);
+    background-position: 42% 30%;
+    grid-area: 1 / 1 / 2 / 3;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    color: white;
+    p {
+        line-height: 1.3;
+        margin: 2rem auto;
+        width: min(80%,70rem);
+        font-size: 2rem;
+    }
+}
+
+#contact {
+    grid-area: 2 / 1 / 3 / 2;
+    display: grid;
+    grid-template: 100% / 1fr 1fr;
+    div {
+        grid-area: 1 / 1 / 2 / 2;
+        display: flex;
+        flex-flow: column nowrap;
+        padding-top: 10rem;
+        p {
+            margin: 2rem auto;
+            width: min(75%,55rem);
+            font-size: 2rem;
+            text-align: center;
+        }
+    }
+    form {
+        grid-area: 1 / 2 / 2 / 3;
+        display: flex;
+        flex-flow: column nowrap;
+        padding-top: 9rem;
+        label {
+            font-size: 2rem;
+            margin-top: 2rem;
+            margin-bottom: .7rem;
+        }
+        input {
+            height: 4rem;
+            font-size: 1rem;
+            width: min(65%,40rem);
+            padding: .5rem;
+        }
+        textarea {
+            width: min(75%,50rem);
+            font-size: 1rem;
+            height: 20rem;
+            resize: none;
+            overflow-y: auto;
+            padding: .5rem;
+        }
+        button {
+            width: 35%;
+            height: 8rem;
+            margin: 4rem 0 0 25%;
+        }
+    }
+}
+
+button {
+    border: 2px solid #03a9f4;
+    font-size: 1.3rem;
+    transition: background-color .3s;
+    background-color: #03a9f4;
+    border-radius: var(--border-radius);
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+button:not(.menu button):hover {
+    background-color: lch( 0 0 0 / .001);
+    color: #03a9f4;
+}
+
+input , textarea {
+    border-radius: 5px;
+    border: 1px solid black;
+    outline: 0;
+}
+
+input:focus , textarea:focus {
+    border: 1px solid #03a9f4;
+}
+
+input:focus-visible , textarea:focus-visible {
+    border: 1px solid #03a9f4;
+}
+
+
+footer {
+    background-color: #009688;
+    display: grid;
+    grid-template: 1fr / 1fr 1fr;
+    color: white;
+    div {
+        grid-area: 1 / 2 / 2 / 3;
+        align-content: center;
+        label {
+            font-size: 2rem;
+            display: block;
+        }
+        input {
+            margin: 2rem 0;
+            width: 40%;
+            height: 3rem;
+            font-size: 1.1rem;
+            padding: .5rem;
+        }
+        button {
+            width: 20%;
+            height: 3rem;
+            margin-left: 1.5rem;
+        }
+        p {
+            font-size: 1.5rem;
+        }
+    }
+    & .copy {
+        width: fit-content;
+        font-size: 2rem;
+        margin: 0 auto;
+        align-self: center;
+    }
+}
+
+/* Medias */
+
+@media (max-width: 575.98px) {
+    header {
+        left: 56%;
+        & nav {
+            & ul {
+                width: 80vw;
+                & li {
+                    & a{
+                        font-size: min(3dvw,1rem);
+                        text-shadow: .5px .5px white;
+                    }
+                }
+            }
+        }
+    }
+    .menu {
+        left: 2%;
+        top: 5.3%;
+        & img {
+            width: 1.9rem;
+        }
+        & .nav {
+            width: 39dvw;
+            height: 30dvh;
+            padding: .5rem;
+            & ul {
+                gap: .5rem;
+                & li {
+                    & a {
+                        font-size: max(.8rem,4dvw);
+                    }
+                }
+            }
+        }
+    }
+    main {
+        grid-template-rows: 41rem 45rem;
+        h2 {
+            font-size: max(7dvw,2rem);
+        }
+        p {
+            font-size: max(4dvw,1rem) !important;
+        }
+        & #about {
+            background-position: 74% 35%;
+            grid-area: 1 / 1 / 2 / 2;
+            & p {
+                width: 80%;
+            }
+        }
+        & #contact {
+            grid-area: 2 / 1 / 3 / 2;
+            grid-template: 1fr 1fr / 1fr;
+            & div {
+                padding-top: 2rem;
+                p {
+                    height: stretch;
+                    line-height: 1.4;
+                }
+            }
+            & form {
+                grid-area: 2 / 1 / 3 / 2;
+                padding-top: 0;
+                padding-left: 10%;
+                & label {
+                    font-size: max(5dvw,1.2rem);
+                    margin: 0 0 .4rem 0;
+                }
+                & input {
+                    width: min(70%,40rem);
+                    height: 5vh;
+                    font-size: max(.8rem,2dvw);
+                    margin-bottom: 1rem;
+                }
+                & textarea {
+                    height: 15vh;
+                    font-size: max(5dvw,1rem);
+                    padding: .5rem;
+                }
+                & button {
+                    width: min(80%,35rem);
+                    margin: 2rem 0 ;
+                    height: 6dvh;
+                    font-size: min(1rem,4vw);
+                }
+            }
+        }
+    }
+    footer {
+        grid-template: 1fr 15rem / 1fr;
+        div {
+            grid-area: 1 / 1 / 2 / 2;
+            display: flex;
+            justify-content: space-evenly;
+            flex-flow: column nowrap;
+            & label , input , button{ 
+                margin: .5rem auto;
+            }
+            & label {
+                width: fit-content;
+                font-size: 1.8rem;
+            }
+            & input {
+                width: 15rem;
+                height: 5dvh;
+                font-size: max(.7rem,2.7vw);
+            }
+            & button {
+                font-size: 1.3rem;
+                width: min(13rem,45%);
+            }
+            & p {
+                width: min(80%,25rem);
+                font-size: max(1rem,5vw);
+                margin: 1rem auto;
+                text-align: center;
+            }
+        }
+        .copy {
+            align-self: flex-start;
+            grid-area: 2 / 1 / 3 / 2;
+            width: 90%;
+            text-align: center;
+        }
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    header {
+        & nav {
+            & ul {
+                height: 2.8rem;
+                max-width: 35rem;
+                width: clamp(20rem,75vw,35rem);
+                & li {
+                    & a {
+                        font-size: 3dvw;
+                        text-shadow: 1px 1px white;
+                    }
+                }
+            }
+        }
+    }
+
+    .menu {
+        left: 1.5dvw;
+        top: 5.6%;
+        & img {
+            max-width: 2.4rem;
+            width: min(6dvw,3rem);
+        }
+    }
+
+    main {
+        grid-template: 40rem 60rem / 1fr;
+        & h2 {
+            font-size: max(2.5rem,4vw);
+        }
+        & #contact p ,
+        & #about p {
+                font-size: clamp(1rem,35vw,1.5rem);
+            }
+        #about {
+            p {
+                width: min(80%,40rem);
+                font-size: clamp(1rem,35vw,1.5rem);
+                text-align: center;
+            }
+        }
+        #contact {
+            grid-template: 40% 60% / 1fr;
+            div {
+                padding-top: 3rem;
+                grid-area: 1 / 1 / 2 / 2;
+                & p {
+                    height: stretch;
+                }
+            }
+            form {
+                grid-area: 2 / 1 / 3 / 2;
+                padding: 0 0 0 20%;
+                & label {
+                    font-size: min(1.9rem,5.5vw);
+                    margin-top: .7rem;
+                }
+                & input {
+                font-size: max(.7rem,2.6vw);
+                }
+                & button {
+                    margin: 1.2rem 20%;
+                    height: 4.8rem;
+                }
+                & textarea {
+                    font-size: min(3.5dvw,1rem);
+                    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                }
+            }
+        }
+    }
+        footer {
+        grid-template: 1fr 15rem / 1fr;
+        div {
+            grid-area: 1 / 1 / 2 / 2;
+            display: flex;
+            justify-content: space-evenly;
+            flex-flow: column nowrap;
+            & label , input , button{ 
+                margin: .5rem auto;
+            }
+            & label {
+                width: fit-content;
+                font-size: 1.8rem;
+            }
+            & input {
+                width: max(15rem,40%);
+                height: 3rem;
+                font-size: max(.7rem,2.3vw);
+            }
+            & button {
+                font-size: 1.3rem;
+                width: min(13rem,45%);
+            }
+            & p {
+                width: min(80%,25rem);
+                font-size: max(1rem,4.3vw);
+                margin: 1rem auto;
+                text-align: center;
+            }
+        }
+        .copy {
+            align-self: center;
+            grid-area: 2 / 1 / 3 / 2;
+            width: 90%;
+            text-align: center;
+        }
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    header {
+        & nav {
+            & ul {
+                height: 3rem;
+                max-width: 40rem;
+                width: clamp(20rem,75vw,40rem);
+                & li {
+                    & a {
+                        font-size: min(3.1dvw,1.5rem);
+                        text-shadow: 1.5px 1.5px white;
+                    }
+                }
+            }
+        }
+    }
+
+    .menu {
+        top: 5.4%;
+    }
+
+    main {
+        & #about {
+            & p {
+                width: min(90%,55rem);
+            }
+        }
+
+        & #contact {
+            & div {
+                & h2 {
+                    font-size: min(6vw,4rem);
+                }
+
+                & p {
+                    font-size: min(2rem,3vw);
+                }
+
+            }
+                & form {
+                    & input {
+                        width: min(80%,40rem);
+                        font-size: max(1rem,2.3vw);
+                    }
+                    & textarea {
+                        width: min(85%,50rem);
+                    }
+                    button {
+                        margin: 2rem 0;
+                        width: min(85%,30rem);
+                    }
+                }
+        }
+    }
+
+    footer {
+        & div {
+            & input {
+                width: min(80%,35rem);
+            }
+            & button {
+                box-sizing: content-box;
+                padding: .5rem 2.5rem;
+                margin-bottom: 2rem;
+                width: fit-content;
+                margin-left: 20%;
+            }
+        }
+        & .copy {
+            font-size: 2.5rem;
+            padding-inline: 1rem;
+        }
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1399.98px) {
+    header {
+        & nav {
+            & ul {
+                height: 3rem;
+                max-width: 40rem;
+                width: clamp(20rem,75vw,40rem);
+                & li {
+                    & a {
+                        font-size: min(3.1dvw,1.5rem);
+                    }
+                }
+            }
+        }
+    }
+
+    footer {
+        & div {
+            & input {
+                width: min(25rem,70%);
+            }
+            & button {
+                width: 20rem;
+                height: 4rem;
+                margin-bottom: 3rem;
+            }
+        }
+    }
+}

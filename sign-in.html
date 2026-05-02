@@ -1,0 +1,250 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Smoothie Woothy - Sign-In</title>
+        <meta charset="UTF-8">
+        <meta name="description" content="Sign-in Page of Best Juices And Smoothies With Various Flavours And High Quality Coffee Shop.">
+        <meta name="robots" content="index , follow">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <link rel="icon" href="https://plus.unsplash.com/premium_vector-1721153711890-6e8c62bc192c?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+        <meta name="HandheldFriendly" content="true">
+        <meta name="formate-detection" content="telephone=yes">
+        <meta name="author" content="Omar">
+        <link rel="canonical" href="https://Smoothiewoothy.com/sign-in">
+        <meta property="og:title" content="Smoothie Woothy - Sign-In Page">
+        <meta property="og:url" content="https://Smoothiewoothy.com/sign-in">
+        <meta property="og:image" content="img.jpg">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="ar_EG">
+        <meta property="og:description" content="Sign-in Page of Best Juices And Smoothies With Various Flavours And High Quality Coffee Shop.">
+        <link rel="stylesheet" href="sign-in.css">
+    </head>
+    <body>
+        <form action="" method="post">
+            <!-- #region -->
+            <fieldset>
+                <legend>Personal Info</legend>
+                <!-- #region -->
+                <div class="container">
+                    <div class="underlined" data-label="Name">
+                      <img
+                      src="https://i.ibb.co/Q7L1PSD2/name-icon.png"
+                      alt="name-icon"
+                      draggable="false">
+                      <input
+                      type="text"
+                      name="Name"
+                      autocomplete="on"
+                      autofocus
+                      required
+                      minlength="4"
+                      maxlength="20"
+                      placeholder="Name"
+                      title="Name">
+                    </div>
+                    <div class="underlined" data-label="Phone Number">
+                        <img
+                        src="https://i.ibb.co/chMJW8sF/mobile.png"
+                        alt="Phone-Number-icon" draggable="false">
+                        <input
+                        type="tel"
+                        name="Phone Number"
+                        autocomplete="tel"
+                        required
+                        inputmode="tel"
+                        pattern="^\+?[0-9]{7,15}$"
+                        placeholder="Phone Number"
+                        title="Phone Number">
+                    </div>
+                </div>
+                <!-- #endregion -->
+                <!-- #region -->
+                <div class="container">
+                  <div class="underlined" data-label="Email">
+                    <img
+                      src="https://i.ibb.co/ymTdZN5m/Email-icon.png"
+                      alt="email-icon"
+                      draggable="false">
+                      <input
+                      type="email"
+                      name="Email"
+                      autocomplete="on"
+                      required
+                      placeholder="Email"
+                      title="Email">
+                    </div>
+                    <div class="underlined" data-label="Password">
+                      <img
+                      src="https://i.ibb.co/dsSrstFq/password-icon.png"
+                      alt="password-icon"
+                      draggable="false">
+                      <input 
+                      type="password"
+                      name="Password"
+                      required
+                      minlength="8"
+                      maxlength="18"
+                      placeholder="Password"
+                      title="Password">
+                    </div>
+                  </div>
+                  <!-- #endregion -->
+                  <!-- #region -->
+                  <div class="container">
+                    <div class="underlined" data-label="Card Number">
+                      <img
+                      src="https://i.ibb.co/F4rqKRSL/icons8-credit-card-24.png" alt="credit-card-icon"
+                      >
+                      <input
+                      type="text"
+                      name="Card Number"
+                      inputmode="numeric"
+                      pattern="
+                      ^(?:4(?:\d{12}|\d{15}|\d{18})
+                      |5[1-5]\d{14}
+                      |2(?:2[2-9]\d{12}|[3-6]\d{13}|7[01]\d{12}|720\d{12})
+                      |3[47]\d{13}
+                      |3(?:0[0-5]|[68]\d)\d{11}
+                      |6(?:011|5\d{2})\d{12}
+                      |35\d{14}
+                      )$"
+                      maxlength="19"
+                      autocomplete="cc-number"
+                      placeholder=" Card Number"
+                      required
+                      title="Card Number">
+                    </div>
+                    <div class="underlined" data-label="Cardholder Name">
+                      <img
+                      src="https://i.ibb.co/pvSRD2f9/id.png"
+                      alt="id-icon"
+                      >
+                      <input 
+                      type="text"
+                      name="cardholder"
+                      autocomplete="cc-name"
+                      required
+                      placeholder="Cardholder Name"
+                      title="Cardholder Name">
+                    </div>
+                  </div>
+                  <!-- #endregion -->
+                  <!-- #region -->
+                  <div>
+                    <div class="container">
+                      <div class="underlined" data-label="Expiry Date">
+                        <img
+                        src="https://i.ibb.co/WvcRVfwd/expiry-date.png"
+                        alt="expiry-date-icon"
+                        >
+                        <input
+                        type="text"
+                        name="exp"
+                        inputmode="numeric"
+                        pattern="(0[1-9]|1[0-2])\/\d{2}"
+                        placeholder="MM/YY"
+                        autocomplete="cc-exp"
+                        required
+                        title="Expiry Date">
+                      </div>
+                      <div class="underlined" data-label="CVC">
+                        <img
+                        src="https://i.ibb.co/1YCrYNpd/cvc.png"
+                        alt="cvc-icon"
+                        >
+                        <input
+                        type="text"
+                        name="cvc"
+                        inputmode="numeric"
+                        pattern="\d{3,4}"
+                        maxlength="4"
+                        autocomplete="cc-csc"
+                        placeholder="CVC"
+                        required
+                        title="CVC">
+                      </div>
+                    </div>
+                  </div>
+                  <!-- #endregion -->
+                  <!-- #region -->
+                  <div class="loc">
+                    <button onclick="getLocation()" class="get-loc"
+                    >Use My Location <img
+                    src="https://i.ibb.co/VpPtyjQC/location-icon.png"
+                    alt="location-icon"
+                    >
+                    <img
+                    src="https://i.ibb.co/CZjHPZL/location-16px.png"
+                    alt="location-icon"
+                    >
+                    </button>
+                      <input
+                      type="text"
+                      id="locationInput"
+                      placeholder="Your location will appear here" autocomplete="on"
+                      required
+                      title="Press The Button To Get Your Current Location, You Can Edit it."
+                      >
+                </div>
+                <!-- #endregion -->
+                <!-- #region -->
+                <div class="submit">
+                  <button
+                  onclick="confirmOrder()"
+                  class="confirm"
+                  type="submit"
+                  >Login</button>
+                  <p><input
+                    type="checkbox"
+                    required
+                    > I Read and Accept The 
+                    <a
+                    href="https://www.termsfeed.com/live/2efd47c1-d22a-46bd-a14d-a578a14036c3"
+                    target="_blank"
+                    >Privacy and Terms</a></p>
+                </div>
+                <!-- #endregion -->
+            </fieldset>
+            <!-- #endregion -->
+            <!-- #region -->
+            <fieldset>
+              <legend>OR</legend>
+              <div>
+                <button>
+                  <img
+                  src="https://i.ibb.co/Dfq1ymcn/google-icon.png"
+                  alt="Google-icon"
+                  >          Login With Google
+                </button>
+              </div>
+              <div><button><img src="https://i.ibb.co/ksMdbPCZ/facebook-logo-64px.png" alt="Facebook-icon">          Login With Facebook</button></div>
+            </fieldset>
+            <!-- #endregion -->
+        </form>
+        <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            document.getElementById("locationInput").value = `Lat: ${lat}, Lon: ${lon}`;
+            alert('Location Successfully Determined, You Can Edit it.')
+          },
+          (error) => {
+            alert("Error getting location: " + error.message);
+          }
+        );
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    function confirmOrder() {
+      const location = document.getElementById("locationInput").value;
+      document.getElementById("output").innerText = "Order confirmed for location: " + location;
+    }
+  </script>
+    </body>
+</html>
